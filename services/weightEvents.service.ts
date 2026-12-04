@@ -563,7 +563,10 @@ export default class ToolTypesService extends moleculer.Service {
 
     return Object.entries(
       events.reduce((acc: any, event: any) => {
-        const cadastralId = event.fishing.uetkCadastralId;
+        // `fishing` is populated through the default scope, so it comes back
+        // null when the linked fishing was soft-deleted or no longer exists.
+        // Such events carry no water body to aggregate under: skip them.
+        const cadastralId = event?.fishing?.uetkCadastralId;
         if (!cadastralId) return acc;
 
         const byCadastralId = acc[cadastralId] || {};
